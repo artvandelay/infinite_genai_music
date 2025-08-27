@@ -4,9 +4,9 @@ A real-time AI music generation system that allows users to control music creati
 
 ## Project Overview
 
-This project consists of multiple versions of an AI music generator:
+This is a sophisticated real-time AI music generator that uses Google's Gemini AI with MIDI control.
 
-### Version 1 (Google Studio - Working)
+### Current Version (Google Studio - Working)
 - **Location**: `version1-google-studio/chill-music-generator-promptdj-midi/`
 - **Status**: ✅ Functional on Google AI Studio
 - **Technology Stack**:
@@ -40,7 +40,8 @@ This project consists of multiple versions of an AI music generator:
 
 ## Development Setup
 
-### Version 1 (Google Studio)
+**Prerequisites:** Node.js
+
 ```bash
 cd version1-google-studio/chill-music-generator-promptdj-midi/
 npm install
@@ -48,39 +49,7 @@ npm install
 npm run dev
 ```
 
-### Version 2 (Cursor)
-
-**Prerequisites:** [Node.js](https://nodejs.org/) version 20.19+ or 22.12+ (It is recommended to use [nvm](https://github.com/nvm-sh/nvm) to manage Node versions).
-
-```bash
-cd version2-cursor/
-npm install
-# Set GEMINI_API_KEY in .env.local (coming soon)
-npm run dev
-```
-
-## Evaluation Pipeline (To Be Established)
-
-### Current Status
-- ✅ Version 1 working on Google Studio
-- 🔄 Moving to Cursor for enhanced development
-- 📋 Need to establish evaluation metrics and testing framework
-
-### Next Steps
-1. **Environment Setup**: Establish local development environment in Cursor
-2. **Evaluation Framework**: Create systematic testing and quality assessment
-3. **Version 2 Planning**: Design improvements based on Version 1 learnings
-4. **Performance Metrics**: Define success criteria for music quality and user experience
-
-## Notes for Agent
-
-### Technical Insights from Version 1
-- Uses streaming audio with buffer management (2-second buffer for network latency)
-- Implements throttled prompt updates (200ms) to prevent API spam
-- Stores user preferences in localStorage
-- Handles connection errors gracefully with automatic reconnection
-- Uses radial gradients for visual feedback based on prompt weights
-- MIDI CC values mapped to 0-2 range for prompt weights
+## Technical Insights
 
 ### Key Components Analysis
 - **Audio Pipeline**: AudioContext → GainNode → AudioAnalyser → Destination
@@ -89,32 +58,14 @@ npm run dev
 - **Error Handling**: Comprehensive error states and user feedback
 - **Performance**: Optimized rendering with throttled background updates
 
-### Potential Improvements for Version 2
-- Local AI model integration
-- Enhanced prompt customization
-- Better mobile responsiveness
-- Recording/export functionality
-- Collaborative features
-- Advanced MIDI mapping
-- Custom model training capabilities
+### Technical Implementation Details
+- Uses streaming audio with buffer management (2-second buffer for network latency)
+- Implements throttled prompt updates (200ms) to prevent API spam
+- Stores user preferences in localStorage
+- Handles connection errors gracefully with automatic reconnection
+- Uses radial gradients for visual feedback based on prompt weights
+- MIDI CC values mapped to 0-2 range for prompt weights
 
-## Version 2 Redesign Vision
+## Notes for Agent
 
-Based on the provided design sketch, Version 2 will be a significant redesign focused on user experience and creative collaboration with the AI.
-
-### Key Features & Concepts:
-
-1.  **Simplified Prompt System:**
-    *   The 16-knob interface will be replaced by a minimalist three-word prompt system, allowing for more flexible and creative musical inputs.
-
-2.  **Creative Generation Modes:**
-    *   **Loop Mode ("stay here"):** Maintains a consistent musical style based on the user's prompts.
-    *   **Drift/Surprise Mode ("drift around", "surprise me"):** Empowers the AI to creatively evolve the music, introduce new elements, and explore related sonic landscapes, making the experience more interactive and less predictable.
-
-3.  **Enhanced User Experience:**
-    *   **Dark/Light Mode:** For user comfort and personalization.
-    *   **Save & Playlist ("like to save"):** A core feature allowing users to save their favorite generated pieces to a personal playlist.
-    *   **Centralized Menu:** For accessing playlists and other application settings.
-
-4.  **Support Model:**
-    *   Includes a mechanism for users to support the developer.
+This main branch contains the working Version 1 implementation from Google Studio. The code is fully functional and can be run locally with the proper API key setup. For experimental features and alternative implementations, check other branches.
