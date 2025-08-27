@@ -1,120 +1,111 @@
-# Infinit AI Music Generator
+# Infinit AI Music Generator V2 - Minimal
 
-A real-time AI music generation system that allows users to control music creation through weighted prompts and MIDI controllers.
+A minimalist, Swiss watch-precision AI music generator with a revolutionary 3-word prompt system.
 
-## Project Overview
+## Version 2: Minimal Redesign
 
-This project consists of multiple versions of an AI music generator:
+This is a complete redesign focused on minimalism, elegance, and creative collaboration with AI.
 
-### Version 1 (Google Studio - Working)
-- **Location**: `version1-google-studio/chill-music-generator-promptdj-midi/`
-- **Status**: ✅ Functional on Google AI Studio
-- **Technology Stack**:
-  - TypeScript + Lit Elements
-  - Google Gemini AI (Lyria real-time model)
-  - Web MIDI API
-  - Web Audio API
-  - Vite for bundling
+### Key Features
 
-#### Key Features
-- **Real-time Music Generation**: Uses Google's Lyria model for continuous audio streaming
-- **Weighted Prompt System**: 16 configurable music style prompts (Bossa Nova, Chillwave, Drum & Bass, etc.)
-- **MIDI Control**: Full MIDI controller integration with CC (Control Change) mapping
-- **Visual Feedback**: Dynamic background gradients based on active prompts and weights
-- **Audio Analysis**: Real-time audio level monitoring and visualization
-- **Prompt Filtering**: AI-powered content filtering with user feedback
+**🎯 Minimalist Interface**
+- **3-word prompt system**: Simple `WORD 1`, `WORD 2`, `WORD 3` inputs
+- **Visual mode selector**: Three distinct generation modes with icons
+- **Swiss watch aesthetics**: Luxury design system with premium interactions
+- **Seamless inputs**: Text fields that blend into the dark background
 
-#### Architecture
-- **Main Component**: `PromptDjMidi` - Core application logic
-- **Prompt Controller**: Individual prompt management with weight knobs
-- **MIDI Dispatcher**: MIDI input handling and CC message routing
-- **Audio Analyser**: Real-time audio level analysis
-- **Play/Pause Button**: Playback state management
-- **Toast Messages**: User feedback and error handling
+**🎵 Three Creative Modes**
+- **🔁 Loop (Stay Here)**: Maintains consistent, looping musical style
+- **〰️ Drift (Meander)**: Explores related styles while keeping core essence  
+- **✨ Surprise Me**: Full AI creativity with unexpected musical tours
 
-#### Current Limitations
-- Requires Google AI Studio environment
-- Limited to predefined prompt styles
-- No local model support
-- Dependent on stable internet connection
+**💡 Creative Features**
+- **Inspiration lightbulb**: Click 💡 for AI-generated word suggestions
+- **Real-time prompt updates**: Changes take effect while music plays
+- **Smart auto-continuation**: Loop and Drift modes generate seamlessly
 
-## Development Setup
+### Technology Stack
 
-### Version 1 (Google Studio)
+- **Frontend**: TypeScript + Lit Elements with luxury design system
+- **Music Generation**: Hugging Face MusicGen (facebook/musicgen-small)
+- **Text Suggestions**: OpenRouter with Claude 3.5 Sonnet
+- **Audio**: Web Audio API with real-time streaming
+- **Build**: Vite with hot module replacement
+
+### Development Setup
+
+**Prerequisites:**
+- Node.js 20.19+ or 22.12+ (recommended: use [nvm](https://github.com/nvm-sh/nvm))
+
+**Environment Variables:**
+Create `.env.local` file:
+```env
+# For music generation (required)
+VITE_HUGGINGFACE_API_KEY=your_huggingface_api_key_here
+
+# For text suggestions (optional)
+VITE_OPENROUTER_API_KEY=your_openrouter_api_key_here
+```
+
+**Run Locally:**
 ```bash
-cd version1-google-studio/chill-music-generator-promptdj-midi/
 npm install
-# Set GEMINI_API_KEY in .env.local
 npm run dev
 ```
 
-### Version 2 (Cursor)
+### Getting API Keys
 
-**Prerequisites:** [Node.js](https://nodejs.org/) version 20.19+ or 22.12+ (It is recommended to use [nvm](https://github.com/nvm-sh/nvm) to manage Node versions).
+**Hugging Face (Required):**
+1. Go to [huggingface.co](https://huggingface.co)
+2. Sign up/login → Settings → Access Tokens
+3. Create token with "Inference API" permissions
 
-```bash
-cd version2-cursor/
-npm install
-# Set GEMINI_API_KEY in .env.local (coming soon)
-npm run dev
-```
+**OpenRouter (Optional):**
+1. Go to [openrouter.ai](https://openrouter.ai)  
+2. Sign up/login → Keys → Create new key
 
-## Evaluation Pipeline (To Be Established)
+### Design Philosophy
 
-### Current Status
-- ✅ Version 1 working on Google Studio
-- 🔄 Moving to Cursor for enhanced development
-- 📋 Need to establish evaluation metrics and testing framework
+**Swiss Watch Precision:**
+- CSS custom properties for design consistency
+- Cubic-bezier timing functions for premium feel
+- Luxury color palette with sophisticated gradients
+- Responsive design with mobile optimization
 
-### Next Steps
-1. **Environment Setup**: Establish local development environment in Cursor
-2. **Evaluation Framework**: Create systematic testing and quality assessment
-3. **Version 2 Planning**: Design improvements based on Version 1 learnings
-4. **Performance Metrics**: Define success criteria for music quality and user experience
+**Minimalist Aesthetic:**
+- Clean, uncluttered interface
+- Elegant typography with Inter font
+- Seamless interaction states
+- Focus on content over chrome
 
-## Notes for Agent
+### Architecture
 
-### Technical Insights from Version 1
-- Uses streaming audio with buffer management (2-second buffer for network latency)
-- Implements throttled prompt updates (200ms) to prevent API spam
-- Stores user preferences in localStorage
-- Handles connection errors gracefully with automatic reconnection
-- Uses radial gradients for visual feedback based on prompt weights
-- MIDI CC values mapped to 0-2 range for prompt weights
+**Modular Services:**
+- `MusicService`: Handles Hugging Face MusicGen integration
+- `OpenRouterService`: Manages creative text suggestions
+- `MusicApp`: Main component with Swiss watch styling
 
-### Key Components Analysis
-- **Audio Pipeline**: AudioContext → GainNode → AudioAnalyser → Destination
-- **MIDI Integration**: Full Web MIDI API implementation with device selection
-- **State Management**: Reactive updates using Lit Element properties
-- **Error Handling**: Comprehensive error states and user feedback
-- **Performance**: Optimized rendering with throttled background updates
+**Smart Generation:**
+- Mode-specific prompting for different creative outputs
+- Debounced API calls (500ms) to prevent spam
+- Auto-continuation logic for seamless experiences
+- Error handling with graceful fallbacks
 
-### Potential Improvements for Version 2
-- Local AI model integration
-- Enhanced prompt customization
-- Better mobile responsiveness
-- Recording/export functionality
-- Collaborative features
-- Advanced MIDI mapping
-- Custom model training capabilities
+### How It Works
 
-## Version 2 Redesign Vision
+1. **Enter 3 words** → App builds mode-specific prompts
+2. **Select mode** → Loop, Drift, or Surprise Me
+3. **Click play** → Generates 10-second audio clips via Hugging Face
+4. **Real-time updates** → Change words while music plays
+5. **Get inspiration** → Click 💡 for AI-suggested word combinations
 
-Based on the provided design sketch, Version 2 will be a significant redesign focused on user experience and creative collaboration with the AI.
+### Prompt Engineering
 
-### Key Features & Concepts:
+Each mode sends tailored prompts to MusicGen:
+- **Loop**: "jazz electronic dreamy repetitive looping music"
+- **Drift**: "jazz electronic dreamy flowing evolving ambient music"
+- **Surprise**: "jazz electronic dreamy creative experimental music with unexpected elements"
 
-1.  **Simplified Prompt System:**
-    *   The 16-knob interface will be replaced by a minimalist three-word prompt system, allowing for more flexible and creative musical inputs.
+---
 
-2.  **Creative Generation Modes:**
-    *   **Loop Mode ("stay here"):** Maintains a consistent musical style based on the user's prompts.
-    *   **Drift/Surprise Mode ("drift around", "surprise me"):** Empowers the AI to creatively evolve the music, introduce new elements, and explore related sonic landscapes, making the experience more interactive and less predictable.
-
-3.  **Enhanced User Experience:**
-    *   **Dark/Light Mode:** For user comfort and personalization.
-    *   **Save & Playlist ("like to save"):** A core feature allowing users to save their favorite generated pieces to a personal playlist.
-    *   **Centralized Menu:** For accessing playlists and other application settings.
-
-4.  **Support Model:**
-    *   Includes a mechanism for users to support the developer.
+**Notes for Agent**: This branch contains the minimal Version 2 redesign with Swiss watch aesthetics, 3-word prompts, and Hugging Face integration. For the original working version, see the `main` branch.
